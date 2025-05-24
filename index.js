@@ -56,6 +56,19 @@ async function run() {
       res.send(result);
     });
 
+    // update
+    app.put("/createGroup/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updatedGroup = req.body;
+      const updatedDoc = {
+        $set: updatedGroup,
+      };
+      const result = await hubbyGroup.updateOne(filter, updatedDoc, options);
+      res.send(result);
+    });
+
     // detete;
 
     app.delete("/createGroup/:id", async (req, res) => {
